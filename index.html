@@ -42,13 +42,14 @@
     @keyframes float { 0%, 100% { transform: translateY(0) translateX(0); opacity: 0.2; } 25% { transform: translateY(-10px) translateX(5px); opacity: 0.6; } 50% { transform: translateY(-5px) translateX(-3px); opacity: 0.4; } 75% { transform: translateY(-15px) translateX(7px); opacity: 0.8; } }
     .ripple-effect { position: fixed; width: 4px; height: 4px; background: rgba(203, 213, 225, 0.6); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; animation: pulse-glow 1s ease-out forwards; z-index: 9999; }
     .projects-list { display: flex; flex-direction: column; }
-    .projects-list > div:nth-child(1) { order: 4; }
+    .projects-list > div:nth-child(1) { order: 5; }
     .projects-list > div:nth-child(2) { order: 3; }
     .projects-list > div:nth-child(3) { order: 1; }
-    .projects-list > div:nth-child(4) { order: 5; }
-    .projects-list > div:nth-child(5) { order: 6; }
+    .projects-list > div:nth-child(4) { order: 6; }
+    .projects-list > div:nth-child(5) { order: 7; }
     .projects-list > div:nth-child(6) { order: 2; }
-    .projects-list > div:nth-child(7) { order: 7; }
+    .projects-list > div:nth-child(7) { order: 8; }
+    .projects-list > div:nth-child(8) { order: 0; }
     .projects-list > div {
       opacity: 0;
       transform: translateY(42px);
@@ -372,6 +373,37 @@
             <span class="text-[10px] font-mono px-2 py-1 bg-slate-900 border border-slate-800 text-slate-400 rounded">Screenshot Comparison</span>
             <span class="text-[10px] font-mono px-2 py-1 bg-slate-900 border border-slate-800 text-slate-400 rounded">Automated Testing</span>
             <span class="text-[10px] font-mono px-2 py-1 bg-slate-900 border border-slate-800 text-slate-400 rounded">Developer Tools</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="group relative min-h-screen border-t border-slate-800/60 px-6 py-16 md:py-24 flex flex-col justify-center">
+        <div class="w-full grid grid-cols-1 md:grid-cols-[1.4fr_0.8fr] gap-10 lg:gap-20 items-center">
+          <figure class="overflow-hidden rounded border border-slate-800 bg-slate-900">
+            <img src="./images/tintape.png" alt="GDS layout of the ECG preprocessor in the Tiny Tapeout GDS viewer" class="w-full h-auto object-contain" loading="lazy">
+            <figcaption class="border-t border-slate-800 px-4 py-3 text-xs font-light leading-relaxed text-slate-500">The routed Tiny Tapeout layout for the ECG stream preprocessor, shown in the GDS viewer.</figcaption>
+          </figure>
+          <div>
+            <h3 class="text-2xl md:text-3xl font-light text-slate-100 group-hover:text-slate-300 transition-colors">Tiny Tapeout ECG Preprocessor</h3>
+            <p class="mt-2 text-sm text-slate-400 font-light">Verilog moving-average filter for digitized ECG-like samples</p>
+            <div class="mt-5 space-y-4 text-base text-slate-300 font-light leading-relaxed">
+              <p>Designed a compact digital signal-processing block that computes a four-sample moving average from signed 8-bit samples. The previous three samples start at zero after reset, and the result is produced through a registered ready/valid interface.</p>
+              <p>The handshake holds results during downstream stalls and supports a new sample each cycle when the consumer is ready. This project processes already-digitized samples; analog acquisition, amplification, and conversion are outside its scope.</p>
+            </div>
+            <a href="https://github.com/arushsat/tt-ecg-preprocessor" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-3 rounded border border-slate-700 bg-slate-950/80 px-4 py-3 text-sm font-mono uppercase tracking-[0.12em] text-slate-300 transition-colors hover:border-slate-400 hover:text-slate-100" aria-label="View Tiny Tapeout ECG Preprocessor on GitHub">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              View on GitHub
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+        <div class="w-full mt-10">
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[10px] font-mono px-2 py-1 bg-slate-900 border border-slate-800 text-slate-400 rounded">Tiny Tapeout</span>
+            <span class="text-[10px] font-mono px-2 py-1 bg-slate-900 border border-slate-800 text-slate-400 rounded">Verilog</span>
+            <span class="text-[10px] font-mono px-2 py-1 bg-slate-900 border border-slate-800 text-slate-400 rounded">ECG Signal Processing</span>
+            <span class="text-[10px] font-mono px-2 py-1 bg-slate-900 border border-slate-800 text-slate-400 rounded">Ready/Valid Interface</span>
+            <span class="text-[10px] font-mono px-2 py-1 bg-slate-900 border border-slate-800 text-slate-400 rounded">GDS Layout</span>
           </div>
         </div>
       </div>
